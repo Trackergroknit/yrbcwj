@@ -1,0 +1,24 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+#cloud-config
+# First-boot setup for the backend VM (Ubuntu 24.04): SSH hardening and automatic security updates.
+# Docker is NOT installed here: deploy-backend.sh runs vm-install-docker.sh, which uses Docker's official apt repository.
+# (Ubuntu's own docker.io package was undownloadable from Azure's mirror on first boot and hung cloud-init for 20+ minutes.)
+package_update: true
+packages:
+  - unattended-upgrades
+  - python3
+  - ca-certificates
+  - curl
+
+write_files:
+  - path: /etc/ssh/sshd_config.d/99-hardening.conf
+    permissions: "0644"
+    content: |
+      PasswordAuthentication no
+      KbdInteractiveAuthentication no
+      PermitRootLogin no
+
+runcmd:
+  - mkdir -p /opt/intassist
+  - chown azureuser:azureuser /opt/intassist
+  - systemctl restart ssh

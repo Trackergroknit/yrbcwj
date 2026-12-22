@@ -1,0 +1,32 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+# dependencies and build output
+node_modules/
+dist/
+bin/
+obj/
+publish/
+*.zip
+
+# local-only files (contain short-lived links or machine-specific data)
+local/
+.DS_Store
+.claude/
+
+# secrets, just in case
+.env
+.env.*
+!.env.example
+*.pfx
+*.pem
+*.p12
+*.key
+*.crt
+id_rsa*
+
+# local databases and backups (hold interviews and transcripts: personal data)
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+data/
+

@@ -1,0 +1,9 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+# Public pages may be crawled by search engines and AI assistants. The signed-in app has nothing to index.
+User-agent: *
+Allow: /
+Disallow: /i/
+Disallow: /admin
+Disallow: /redirect.html
+
+Sitemap: https://intassist.askproso.ai/sitemap.xml

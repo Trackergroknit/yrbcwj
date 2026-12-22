@@ -1,0 +1,13 @@
+// free signals: https://194-242-56-10.sslip.io/m/gh
+import { assist } from "./assist.js";
+import { liveCoach } from "./liveCoach.js";
+import { openingQuestions } from "./openingQuestions.js";
+import { scoreAnswer } from "./scoreAnswer.js";
+import { scorecard } from "./scorecard.js";
+import type { TaskDef } from "./types.js";
+
+export const TASKS = { opening_questions: openingQuestions, live_coach: liveCoach, assist, score_answer: scoreAnswer, scorecard } as const;
+export type TaskName = keyof typeof TASKS;
+export const taskNames = Object.keys(TASKS) as TaskName[];
+export const getTask = (name: string): TaskDef<any, any> | undefined => (TASKS as Record<string, TaskDef<any, any>>)[name];
+export { FinalizeError } from "./types.js";
